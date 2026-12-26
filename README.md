@@ -61,3 +61,5 @@ Official version: https://freeindeedbible.github.io/free-indeed/
 - God and angel speech: MACULA Quotation and Speaker Data, (c) 2023 Clear Bible, Inc, https://github.com/Clear-Bible/speaker-quotations, licensed CC BY 4.0. It builds on speaker data from Faith Comes By Hearing and SIL (MIT licence, https://github.com/sillsdev/Glyssen).
 
 - Clearer top buttons in dark mode (26 Dec 2026): the Version, ? and Aa buttons now have a lighter fill and edge so they stand out. Light mode is unchanged.
+
+- Gospel chapter notes (26 Dec 2026): every chapter of Matthew, Mark, Luke and John now has an "About This Chapter" box that says where it happens and who speaks, with verse numbers. The places were checked against the King James text. The speakers come from the same public speaker data as the purple marks (see Credits). Matching the King James wording, a few labels were adjusted by hand. No explanations or words are added to the Bible text.
