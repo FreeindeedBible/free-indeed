@@ -1,0 +1,53 @@
+# Free Indeed
+
+A free Bible reading app with the background and context you need.
+
+"If the Son therefore shall make you free, ye shall be free indeed." John 8:36
+
+- Full Bible: King James Version and Bible in Basic English (both public domain in the United States, where the app is hosted). No words added.
+- A short note for every book: who wrote it, when, what the world was like, why it is in the Bible. Its "Where to start" line has a button for each suggested chapter or passage. Tap one and it opens just that passage, with a button to read the whole chapter if you want it. The "also read" and related-verse references open the same way.
+- "In context" notes for verses that are often taken out of context.
+- Reading plans, each with an About page and short daily readings: New to the Faith, The Gospel of John, The Gospel of Mark, Acts, Romans and Ephesians, Psalms, Proverbs, New Testament in a Year, and the Whole Bible in a Year.
+
+Free for everyone, always. Share the link as it is. Not to be sold, changed or put under another name. See LICENSE.txt.
+
+Official version: https://freeindeedbible.github.io/free-indeed/
+
+- A map of Bible places: open the Map button while reading any chapter that names a place, or see The story, then Where it happened. Each place shows its name in the Bible and its name today.
+
+- Today: opens on a home screen with a verse of the day (it changes every day; tap the verse to open its chapter with the verse highlighted), where you left off in your reading plan, your streak and shortcuts.
+- Text size: the Aa button makes all text larger or smaller, up to a very large size.
+- Highlights in five colours: tap a verse, pick a colour. You can also write a note.
+- Related verses: tap a verse, then Related verses, to see other places in the Bible that connect with it. Only lists of verses, no words added. Cross references from OpenBible.info (openbible.info/labs/cross-references), under a Creative Commons Attribution licence (CC BY).
+- Reading plans show a few "if you have time, also read" references for each day.
+- Back button: after you leave a chapter, a "Back to where you were" bar returns you to your place.
+- Bible text checked verse by verse (15 Nov 2026): stray margin notes removed from 41 KJV verses, psalm titles and Psalm 119 headings added, Psalm 76 numbering fixed in the Simple English version.
+- Each reading plan has its own calm colour on its card and day screens, so it is easy to find.
+- The maps now sit on real terrain (hills, valleys and sea depth) from Natural Earth, which is public domain, with accurate lake and river outlines. Everything drawn on top is still only from the Bible.
+- A "New here? Start here" card sits at the top of Today until it has been opened twice. After that it lives in the Go to tiles. The six Go to tiles have soft colours.
+- The Jerusalem map has a soft, clearer look. The map footnote is updated.
+- Two new reading plans, Scripture only: Who is Jesus (14 readings) and The Cross and the Empty Tomb (13 readings).
+- A Share Free Indeed button on the Start page opens the phone's share menu with the official link only.
+- Lakes show in a proper blue in dark mode.
+- Book and context notes reworded where they ranked books or leaned one church's way (John, Romans, Acts, Galatians, James, 2 Chronicles 7:14, Matthew 18:20 and others), so they say only what the Bible itself says.
+- Map labels no longer get a huge white halo, sit next to their own dots, and the selected place is always drawn on top. Where a label does not fit, the dot has no label. Tap it to see its name.
+- Troas added to the map (Acts 16, Acts 20, 2 Corinthians 2, 2 Timothy 4). Position checked against five sources.
+- The Dead Sea note now says the outline is today's shape.
+- Paul's first journey (Acts 13 and 14) can be shown on the map: open it under The story > Where it happened and tap "Show this journey on the map". Numbers show the order, a dashed line shows the way back. The lines are straight and approximate, not roads. Eight new places were added (Seleucia, Salamis, Paphos, Perga, Attalia, Iconium, Lystra, Derbe), positions from the OpenBible location data. The Derbe dot is hollow because its exact site is debated.
+- A new map view, Cyprus and Turkey, was added.
+- Fixed: a selected place no longer stays shown under the map when you switch to a view where it is not drawn.
+- Paul's second journey (Acts 15:36 to 18:22) can now be shown on the map with a numbered route and a dashed way back, like the first. Four places were added (Neapolis, Amphipolis, Berea, Cenchrea; positions from OpenBible, one source only) and a new "Syria to Greece" view. The Bible names no cities between Lystra and Troas, and Acts 18:22 does not name the city Paul went up to, so the map says so and the line there is only a straight guide.
+- "Greece and Turkey" view no longer shows dots on its far edges (they appear in "Cyprus and Turkey" instead). If a number's name does not fit on the map, the number alone is shown, and the names are in the chips below.
+- Paul's third journey (Acts 18:23 to 21:17) can now be shown on the map, numbered from Antioch to Jerusalem. Seven places were added (Assos, Mitylene, Miletus, Rhodes, Patara, Tyre, Ptolemais; positions from OpenBible, one source only). It has no dashed return line because the text ends at Jerusalem. The Bible names no cities for Galatia and Phrygia or for Macedonia and Greece, so those lines are only straight guides; Chios, Samos, Trogyllium and Coos are named in the text but not drawn.
+- Paul's voyage to Rome (Acts 27 and 28) can now be shown on the map from Sidon to Rome, with a new "Syria to Rome" view. Nine places were added (Sidon, Myra, Fair Havens, Clauda, Syracuse, Rhegium, Puteoli, Appii Forum, Three Taverns; positions from OpenBible, one source only; Clauda, Appii Forum and Three Taverns are approximate). The text does not name the port they sailed from or the bay of the wreck, so the map starts at Sidon and says so. Two wording fixes on the voyage page: it no longer says "From Caesarea" (Acts 27:1 to 2 names no port) or "as most scholars agree" for Melita.
+
+- "Where Paul was in prison" now has a map: four numbered places (Philippi, Jerusalem, Caesarea, Rome) in a "Philippi to Rome" view, with no line because it is not one journey.
+
+- "Abraham and Lot" now has a map ("Ur to Egypt" view): Ur, Haran, Shechem, Beth-el, Egypt, back by Beth-el to Hebron, with Sodom as a hollow dot (site not known, no line to it). New places: Shechem, Bethel, Hebron.
+
+- "The Exodus and the wilderness" now has a map ("Egypt to Moab" view): Goshen, Rameses, Succoth, Marah, Elim, Mount Sinai at three suggested mountains (Jebel Musa, Jebel Serbal, Jabal al-Lawz), Kadesh-barnea, Ezion-geber and Mount Nebo. No line is drawn because the route is debated, and most dots are hollow (approximate). New places have KJV-checked notes.
+- Map for "Where Jesus went": places only, no line. Sychar and Golgotha are hollow (approximate). Caesarea Philippi is at Banias.
+- Backup and restore (22 Nov 2026): on the Mine tab, Save copies your highlights, notes, reading place, plan progress and learned verses. On your other device, tap Restore. It adds to what is there and deletes nothing. No account, nothing leaves your device.
+- Big check (22 Nov 2026): every place reference checked against the KJV; Paul's journey orders checked against Acts (Iconium removed from the second journey, since Acts 16:2 only names it); Hebron and Shechem no longer match chapters where they are people's names; the Egypt dot is now labelled "Egypt"; a duplicate Caesarea Philippi dot removed; map view buttons cut to the five main areas plus the one in use; the map is dimmed in dark mode; chapter maps ignore far-off sea dots when choosing a view.
+
+- Small updates (26 Dec 2026): section names such as About This Book, Where It Happened and The Story now start every word with a capital so they stand out. A "?" button at the top of every screen opens the Start page. A Version button at the top of a chapter switches between King James and Simple English and keeps you at the same verse. Select Verses lets you tap many verses (a dashed line shows them) and pick one highlight colour at the end.
