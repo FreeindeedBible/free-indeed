@@ -4,10 +4,10 @@ A free Bible reading app with the background and context you need.
 
 "If the Son therefore shall make you free, ye shall be free indeed." John 8:36
 
-- Full Bible: King James Version and Bible in Basic English (both public domain in the United States, where the app is hosted). No words added.
+- Full Bible: King James Version and Bible in Basic English (both public domain in the United States, where the app is hosted). No words added. Simple English is included because it is free. It is a freer translation, and 16 King James verses are not in it; the app says so where it happens and explains why on the Start page.
 - A short note for every book: who wrote it, when, what the world was like, why it is in the Bible. Its "Where to start" line has a button for each suggested chapter or passage. Tap one and it opens just that passage, with a button to read the whole chapter if you want it. The "also read" and related-verse references open the same way.
 - "In context" notes for verses that are often taken out of context.
-- Reading plans, each with an About page and short daily readings: New to the Faith, The Gospel of John, The Gospel of Mark, Acts, Romans and Ephesians, Psalms, Proverbs, New Testament in a Year, and the Whole Bible in a Year.
+- Reading plans, each with an About page and short daily readings: New to the Faith, Who Is Jesus, The Cross and the Empty Tomb, The Gospel of John, The Gospel of Mark, Acts, Romans and Ephesians, Psalms, Proverbs, New Testament in a Year, and the Whole Bible in a Year.
 - **Stories** (26 Dec 2026): a third chip in The Story tab with 48 well-known Bible stories (Jesus first, then After Jesus, then the Old Testament in Bible order). Each opens just that passage. Ten stories carry a short "What it says" line, only where a verse proves the point. Titles are common names, not Bible words.
 
 Free for everyone, always. Share the link as it is. Not to be sold, changed or put under another name. See LICENSE.txt.
@@ -21,7 +21,7 @@ Official version: https://freeindeedbible.github.io/free-indeed/
 - Highlights in five colours: tap a verse, pick a colour. You can also write a note.
 - Related verses: tap a verse, then Related verses, to see other places in the Bible that connect with it. Only lists of verses, no words added. Cross references from OpenBible.info (openbible.info/labs/cross-references), under a Creative Commons Attribution licence (CC BY).
 - Reading plans show a few "if you have time, also read" references for each day.
-- Back button: after you leave a chapter, a "Back to where you were" bar returns you to your place.
+- Back button: after you leave a chapter, a "Back to where you were" bar returns you to your place. A floating Back button (see below) does the same from anywhere on a long page.
 - Bible text checked verse by verse (15 Nov 2026): stray margin notes removed from 41 KJV verses, psalm titles and Psalm 119 headings added, Psalm 76 numbering fixed in the Simple English version.
 - Each reading plan has its own calm colour on its card and day screens, so it is easy to find.
 - The maps now sit on real terrain (hills, valleys and sea depth) from Natural Earth, which is public domain, with accurate lake and river outlines. Everything drawn on top is still only from the Bible.
@@ -68,3 +68,4 @@ Official version: https://freeindeedbible.github.io/free-indeed/
 - Red letters in Simple English (26 Dec 2026): where the words of Jesus clearly start after the words that introduce them (for example "he said to them,"), the words of Jesus are now red in Simple English too (352 verses, tested against the King James structure). Where that is not clear, only the verse number is red. The King James is unchanged.
 - About The Two Versions (26 Dec 2026): a card on the Start page explains that Simple English is included because it is free, that the wording differs, and lists the 16 King James verses that are not in it. A missing verse now says so and points to the King James. The red letters, purple marks and notes are said to be marks added by the app, not Bible text.
 - Back button everywhere (26 Dec 2026): once you scroll down a screen, a floating Back button appears above the bottom tabs. With one place to go back to it takes you there. With more than one (for example in a chapter: chapters of the book, all books, the plan day, Stories) it opens a short list, with "Top of this page" at the bottom.
+- Stories on the map (26 Dec 2026): 25 of the 48 stories name places that are on the map. Those stories have a "Show on the map" button, and the map marks their places with gold rings (switch "Story places" on or off above the map). Tap a place to see which stories happened there and open them. Only places the Bible names in the story are marked. Stories with no named place on the map have no button.
