@@ -22,7 +22,7 @@ header{position:sticky;top:0;z-index:5;background:var(--hdr);border-bottom:3px s
 header h1{font-size:calc(18px*var(--nz,1));margin:0;flex:1;font-weight:700;color:var(--hdrt);letter-spacing:.01em}
 #bMap[hidden]{display:none}.dark header .ib{background:#2d3a63;color:#fff;border:1px solid #93a6d6;font-weight:600}.ib{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:7px 11px;font-size:calc(14px*var(--nz,1))}
 main{max-width:720px;margin:0 auto;padding:14px 14px 30px}
-#fb{position:fixed;left:50%;transform:translateX(-50%);z-index:7;background:var(--acc);color:#fff;border:0;border-radius:22px;padding:9px 18px;font-weight:700;font-size:calc(14px*var(--nz,1));box-shadow:0 2px 10px rgba(0,0,0,.35);display:none} nav{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:2px solid var(--gold);display:flex;z-index:6;padding-bottom:env(safe-area-inset-bottom)}
+#fbm{position:fixed;left:50%;transform:translateX(-50%);z-index:8;display:none;min-width:250px;max-width:90vw;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 4px 18px rgba(0,0,0,.35);padding:6px} #fbm button{display:block;width:100%;text-align:left;background:none;border:0;color:var(--ink);font:inherit;font-size:calc(15px*var(--nz,1));padding:11px 12px;border-radius:9px} #fbm button+button{border-top:1px solid var(--line)} #fb{position:fixed;left:50%;transform:translateX(-50%);z-index:7;background:var(--acc);color:#fff;border:0;border-radius:22px;padding:9px 18px;font-weight:700;font-size:calc(14px*var(--nz,1));box-shadow:0 2px 10px rgba(0,0,0,.35);display:none} nav{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:2px solid var(--gold);display:flex;z-index:6;padding-bottom:env(safe-area-inset-bottom)}
 nav button{flex:1;min-width:0;border:0;background:none;color:var(--mute);padding:10px 2px 9px;font-size:calc(12px*var(--nz,1));line-height:1.15;display:flex;flex-direction:column;align-items:center;gap:2px}
 nav button b{font-size:calc(19px*var(--nz,1));font-weight:400}
 nav button.on{color:var(--acc);font-weight:700}
@@ -118,7 +118,7 @@ mark{background:var(--hl);color:inherit;border-radius:3px}
 <body>
 <header><h1 id="ttl">Free Indeed</h1><button class="ib" id="bMap" aria-label="Map of places in this chapter" hidden>Map</button><button class="ib" id="bVer" aria-label="Change Bible version" hidden>Version</button><button class="ib q" id="bHelp" aria-label="Help: start here">?</button><button class="ib" id="bAa" aria-label="Text size and theme">Aa</button></header>
 <main id="main"></main>
-<button id="fb" type="button">&#8592; Back</button><nav id="nav">
+<div id="fbm"></div><button id="fb" type="button">&#8592; Back</button><nav id="nav">
 <button data-t="today"><b>&#8962;</b>Today</button>
 <button data-t="read"><b>&#128214;</b>Read</button>
 <button data-t="plans"><b>&#9745;</b>Plans</button>
@@ -755,16 +755,48 @@ async function render(){
   $("#bMap").hidden=!(S.tab==="read"&&S.view==="chapter"&&CHAPMAP);$("#bVer").hidden=!inCh;
   updFB();
 }
+function fbOpts(){
+  const o=[],nm=s=>s;
+  if(S.tab==="read"&&S.view==="chapter"){
+    if(S.pas&&S.pas.from){const f=S.pas.from;o.push([f.t==="story"?"Back to the Stories":f.t==="plan"?"Back to the plan day":"Back to the chapter you were in","pasback"])}
+    else if(!S.pas&&S.sess){const p=planById(S.sess.id);if(p)o.push(["Back to the plan: "+p.name+", Day "+S.sess.d,"fbplanday"])}
+    if(S.pas)o.push(["Read the whole chapter","paswhole"]);
+    o.push(["Chapters of "+NOTES[S.b].n,"chapters"]);o.push(["All books","books"]);
+  }else{
+    if(S.tab==="read"&&S.view==="chapters")o.push(["All books","books"]);
+    if(S.tab==="plans"){
+      if(S.pv==="day"&&S.pid)o.push(["Back to this plan","plan",{id:S.pid}]);
+      if(S.pv&&S.pv!=="list")o.push(["All plans","planlist"]);
+    }
+    if(S.tab==="story"&&(S.sv==="places"||S.sv==="stories"))o.push(["The Story","sv",{v:"story"}]);
+    if(S.ret)o.push(["Back to where you were: "+ref(S.ret.b,S.ret.c),"goback"]);
+  }
+  return o;
+}
 function updFB(){
   const fb=document.getElementById("fb");if(!fb)return;
-  const el=document.querySelector('#main [data-act="pasback"],#main [data-act="goback"]');
-  if(!el){fb.style.display="none";return}
-  const r=el.getBoundingClientRect(),nv=document.getElementById("nav");
-  fb.style.bottom=((nv?nv.offsetHeight:56)+12)+"px";
-  fb.dataset.act=el.dataset.act;
-  fb.style.display=r.bottom<50?"block":"none";
+  const o=fbOpts(),menu=document.getElementById("fbm");
+  if(!o.length||window.scrollY<160){fb.style.display="none";if(menu)menu.style.display="none";return}
+  const nv=document.getElementById("nav"),bt=((nv?nv.offsetHeight:56)+12);
+  fb.style.bottom=bt+"px";fb.style.display="block";
+  const data=(x)=>Object.entries(x||{}).map(([k,v])=>" data-"+k+'="'+esc(String(v))+'"').join("");
+  if(o.length===1){
+    fb.dataset.multi="";fb.dataset.act=o[0][1];
+    ["v","id"].forEach(k=>delete fb.dataset[k]);
+    Object.entries(o[0][2]||{}).forEach(([k,v])=>fb.dataset[k]=v);
+    fb.innerHTML="&#8592; Back";if(menu)menu.style.display="none";
+  }else{
+    delete fb.dataset.act;fb.dataset.multi="1";fb.innerHTML="&#8592; Back &#9662;";
+    menu.style.bottom=(bt+46)+"px";
+    menu.innerHTML=o.map(x=>'<button type="button" data-act="'+x[1]+'"'+data(x[2])+'>'+esc(x[0])+'</button>').join("")+'<button type="button" data-act="fbtop">&#8593; Top of this page</button>';
+  }
 }
 window.addEventListener("scroll",updFB,{passive:true});window.addEventListener("resize",updFB);
+document.addEventListener("click",e=>{
+  const fb=document.getElementById("fb"),menu=document.getElementById("fbm");if(!fb||!menu)return;
+  if(e.target.closest("#fb")&&fb.dataset.multi==="1"){menu.style.display=menu.style.display==="block"?"none":"block";return}
+  if(!e.target.closest("#fbm")||e.target.closest("#fbm button"))setTimeout(()=>{menu.style.display="none";updFB()},0)
+});
 
 /* ---------- Read ---------- */
 function rBooks(){
@@ -1452,7 +1484,7 @@ document.addEventListener("click",async e=>{
     copyText((part?part+"\n\n":"")+prog);
   }
   else if(a==="plan"){S.pid=el.dataset.id;S.pv="detail";S.tab="plans";ST.set("tab","plans");render();window.scrollTo(0,0)}
-  else if(a==="planlist"){S.pv="list";render()}
+  else if(a==="fbplanday"){const x=S.sess;if(x){S.sess=null;S.pas=null;S.pid=x.id;S.pday=x.d;S.pv="day";S.tab="plans";ST.set("tab","plans");await render();window.scrollTo(0,0)}}   else if(a==="fbtop"){window.scrollTo({top:0,behavior:"smooth"})}   else if(a==="planlist"){S.pv="list";render()}
   else if(a==="sv"){S.sv=el.dataset.v;render();window.scrollTo(0,0)}
   else if(a==="learn"){S.lv={b:+el.dataset.b,c:+el.dataset.c,s:+el.dataset.s,e:+el.dataset.e,lvl:0,seed:Math.floor(Math.random()*997),rev:{},all:false};S.pv="learn";S.tab="plans";ST.set("tab","plans");render();window.scrollTo(0,0)}
   else if(a==="learnv"){const p=[cur.b0,cur.c0,cur.i,cur.i],k=vkey(...p);if(!S.mv.some(q=>vkey(...q)===k)){S.mv.push(p);ST.set("mv",S.mv)}closeSheet();S.lv={b:p[0],c:p[1],s:p[2],e:p[3],lvl:0,seed:Math.floor(Math.random()*997),rev:{},all:false};S.pv="learn";S.tab="plans";ST.set("tab","plans");render();window.scrollTo(0,0)}
