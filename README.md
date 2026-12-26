@@ -8,6 +8,7 @@ A free Bible reading app with the background and context you need.
 - A short note for every book: who wrote it, when, what the world was like, why it is in the Bible. Its "Where to start" line has a button for each suggested chapter or passage. Tap one and it opens just that passage, with a button to read the whole chapter if you want it. The "also read" and related-verse references open the same way.
 - "In context" notes for verses that are often taken out of context.
 - Reading plans, each with an About page and short daily readings: New to the Faith, The Gospel of John, The Gospel of Mark, Acts, Romans and Ephesians, Psalms, Proverbs, New Testament in a Year, and the Whole Bible in a Year.
+- **Stories** (26 Dec 2026): a third chip in The Story tab with 48 well-known Bible stories (Jesus first, then After Jesus, then the Old Testament in Bible order). Each opens just that passage. Ten stories carry a short "What it says" line, only where a verse proves the point. Titles are common names, not Bible words.
 
 Free for everyone, always. Share the link as it is. Not to be sold, changed or put under another name. See LICENSE.txt.
 
